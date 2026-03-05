@@ -1,0 +1,211 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-03-05T14:30:37",
+  "project": {
+    "name": "ARMqizhong_V1.0",
+    "type": "embedded_stm32",
+    "mcu": "STM32F103C8T6",
+    "core": "Cortex-M3",
+    "clock": "72MHz",
+    "flash": "64KB",
+    "sram": "20KB",
+    "ide": "Keil MDK-ARM",
+    "compiler": "ARMCLANG V6.16",
+    "cubemx_ioc": "../ARMqizhong_V1.0.ioc",
+    "uvprojx": "ARMqizhong_V1.0.uvprojx"
+  },
+  "root_claude_md": "CLAUDE.md",
+  "modules": [
+    {
+      "name": "Core",
+      "path": "../Core",
+      "claude_md": "../Core/CLAUDE.md",
+      "language": "C",
+      "role": "CubeMX 生成的外设初始化代码和系统入口",
+      "entry_files": [
+        "../Core/Src/main.c"
+      ],
+      "interfaces": [
+        "../Core/Src/gpio.c",
+        "../Core/Src/adc.c",
+        "../Core/Src/dma.c",
+        "../Core/Src/i2c.c",
+        "../Core/Src/usart.c",
+        "../Core/Src/tim.c"
+      ],
+      "headers": [
+        "../Core/Inc/main.h",
+        "../Core/Inc/adc.h",
+        "../Core/Inc/dma.h",
+        "../Core/Inc/gpio.h",
+        "../Core/Inc/i2c.h",
+        "../Core/Inc/usart.h",
+        "../Core/Inc/tim.h",
+        "../Core/Inc/stm32f1xx_hal_conf.h",
+        "../Core/Inc/stm32f1xx_it.h"
+      ],
+      "tests": [],
+      "important_paths": [
+        "../Core/Src/stm32f1xx_it.c",
+        "../Core/Src/stm32f1xx_hal_msp.c",
+        "../Core/Src/system_stm32f1xx.c"
+      ],
+      "scanned": true,
+      "gaps": []
+    },
+    {
+      "name": "bsp",
+      "path": "../bsp",
+      "claude_md": "../bsp/CLAUDE.md",
+      "language": "C",
+      "role": "板级支持包：传感器驱动、显示驱动、按键、蜂鸣器、应用主逻辑",
+      "entry_files": [
+        "../bsp/app.c"
+      ],
+      "interfaces": [
+        "../bsp/app.h",
+        "../bsp/oled.h",
+        "../bsp/max30100.h",
+        "../bsp/ds18b20.h",
+        "../bsp/guangzhao.h",
+        "../bsp/key.h",
+        "../bsp/beep.h"
+      ],
+      "sources": [
+        "../bsp/app.c",
+        "../bsp/oled.c",
+        "../bsp/max30100.c",
+        "../bsp/ds18b20.c",
+        "../bsp/guangzhao.c",
+        "../bsp/key.c",
+        "../bsp/beep.c"
+      ],
+      "headers": [
+        "../bsp/app.h",
+        "../bsp/oled.h",
+        "../bsp/oledfont.h",
+        "../bsp/max30100.h",
+        "../bsp/ds18b20.h",
+        "../bsp/guangzhao.h",
+        "../bsp/key.h",
+        "../bsp/beep.h"
+      ],
+      "tests": [],
+      "important_paths": [
+        "../bsp/oledfont.h"
+      ],
+      "scanned": true,
+      "gaps": []
+    },
+    {
+      "name": "Drivers/STM32F1xx_HAL_Driver",
+      "path": "../Drivers/STM32F1xx_HAL_Driver",
+      "claude_md": null,
+      "language": "C",
+      "role": "ST 官方 HAL 库（CubeMX 管理，不建议修改）",
+      "entry_files": [],
+      "interfaces": [],
+      "tests": [],
+      "important_paths": [],
+      "scanned": false,
+      "gaps": ["标准库文件，无需深度扫描"]
+    },
+    {
+      "name": "Drivers/CMSIS",
+      "path": "../Drivers/CMSIS",
+      "claude_md": null,
+      "language": "C/ASM",
+      "role": "ARM CMSIS 核心支持（CubeMX 引入）",
+      "entry_files": [],
+      "interfaces": [],
+      "tests": [],
+      "important_paths": [],
+      "scanned": false,
+      "gaps": ["标准库文件，无需深度扫描"]
+    },
+    {
+      "name": "MDK-ARM",
+      "path": ".",
+      "claude_md": null,
+      "language": "--",
+      "role": "Keil 工程文件、编译输出、启动文件",
+      "entry_files": [
+        "startup_stm32f103xb.s"
+      ],
+      "interfaces": [],
+      "tests": [],
+      "important_paths": [
+        "ARMqizhong_V1.0.uvprojx",
+        "ARMqizhong.uvoptx"
+      ],
+      "scanned": true,
+      "gaps": []
+    }
+  ],
+  "coverage": {
+    "estimated_total_source_files": 26,
+    "scanned_source_files": 24,
+    "coverage_percentage": 92.3,
+    "scanned_modules": 3,
+    "total_modules": 5,
+    "module_coverage_percentage": 60.0,
+    "details": {
+      "Core_Src": {
+        "total": 8,
+        "scanned": 8,
+        "percentage": 100.0
+      },
+      "Core_Inc": {
+        "total": 9,
+        "scanned": 2,
+        "percentage": 22.2,
+        "note": "仅抽样读取关键头文件，其余为标准 CubeMX 生成"
+      },
+      "bsp": {
+        "total": 15,
+        "scanned": 15,
+        "percentage": 100.0
+      },
+      "Drivers_HAL": {
+        "total": "大量",
+        "scanned": 0,
+        "percentage": 0,
+        "reason": "ST 官方 HAL 库，无需扫描"
+      },
+      "Drivers_CMSIS": {
+        "total": "大量",
+        "scanned": 0,
+        "percentage": 0,
+        "reason": "ARM CMSIS 标准库，无需扫描"
+      }
+    }
+  },
+  "ignored": {
+    "patterns": [
+      "*.o",
+      "*.d",
+      "*.crf",
+      "*.lnp",
+      "*.axf",
+      "*.htm",
+      "*.dep",
+      "*.sct",
+      "*.lst",
+      "*.map",
+      "*.build_log.htm",
+      "Drivers/CMSIS/DSP/**",
+      "Drivers/CMSIS/docs/**",
+      "Drivers/CMSIS/Core_A/**",
+      "Drivers/CMSIS/Core/Template/**"
+    ],
+    "reasons": {
+      "compile_output": "编译生成的目标文件和依赖文件",
+      "driver_libraries": "ST 官方 HAL 库和 CMSIS 库为标准代码，无需深度分析",
+      "cmsis_dsp": "CMSIS DSP 库未在项目中使用",
+      "debug_configs": "调试器配置文件"
+    }
+  },
+  "truncated": false,
+  "gaps_summary": [],
+  "next_steps": []
+}

@@ -1,0 +1,28 @@
+# Keil MDK-ARM 编译输出
+ARMqizhong_V1.0/*.o
+ARMqizhong_V1.0/*.d
+ARMqizhong_V1.0/*.axf
+ARMqizhong_V1.0/*.elf
+ARMqizhong_V1.0/*.hex
+ARMqizhong_V1.0/*.bin
+ARMqizhong_V1.0/*.map
+ARMqizhong_V1.0/*.htm
+ARMqizhong_V1.0/*.build_log.htm
+ARMqizhong_V1.0/*.dep
+ARMqizhong_V1.0/ARMqizhong_V1.0
+
+# IDE 和编辑器日志
+.vscode/*.log
+.vscode/*.lock
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
